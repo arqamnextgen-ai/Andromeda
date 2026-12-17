@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: andromeda-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-andromeda}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-andromeda_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-andromeda}
+    ports:
+      - "5432:5432"
+    volumes:
+      - andromeda_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-andromeda}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: andromeda-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: andromeda-backend
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-andromeda}:${POSTGRES_PASSWORD:-andromeda_dev_only}@postgres:5432/${POSTGRES_DB:-andromeda}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in environment}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-}
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  andromeda_pgdata:

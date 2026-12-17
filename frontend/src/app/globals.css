@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.theme-light {
+  --bg-canvas: 250 249 246;       /* #FAF9F6 Warm institutional paper */
+  --bg-surface: 255 255 255;      /* #FFFFFF */
+  --bg-elevated: 242 241 236;     /* #F2F1EC Subtle stone */
+  --border-hairline: 226 224 216; /* #E2E0D8 */
+  --text-primary: 11 19 36;       /* #0B1324 Institutional navy */
+  --text-secondary: 71 85 105;    /* #475569 Graphite slate */
+  --text-muted: 100 116 139;      /* #64748B Muted steel */
+  --accent-primary: 29 78 216;    /* #1D4ED8 Research cobalt */
+  --accent-ai: 109 40 217;        /* #6D28D9 Restrained violet */
+  color-scheme: light;
+}
+
+.theme-dark {
+  --bg-canvas: 7 11 20;           /* #070B14 Deep institutional navy */
+  --bg-surface: 13 19 34;         /* #0D1322 Graphite panel */
+  --bg-elevated: 19 27 46;        /* #131B2E Elevated workstation surface */
+  --border-hairline: 30 41 59;    /* #1E293B Structural hairline */
+  --text-primary: 241 245 249;    /* #F1F5F9 Warm white */
+  --text-secondary: 203 213 225;  /* #CBD5E1 Neutral silver */
+  --text-muted: 148 163 184;      /* #94A3B8 Muted steel */
+  --accent-primary: 59 130 246;   /* #3B82F6 Restrained research blue */
+  --accent-ai: 139 92 246;        /* #8B5CF6 Restrained AI provenance accent */
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: rgb(var(--bg-canvas));
+  color: rgb(var(--text-primary));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
