@@ -34,7 +34,6 @@ E:\ANDROMEDA\
 ├── .gitignore
 ├── backend/
 │   ├── pyproject.toml
-│   ├── .env.example
 │   ├── app/
 │   │   ├── main.py
 │   │   ├── core/

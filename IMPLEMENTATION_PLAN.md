@@ -12,7 +12,7 @@ Every phase concludes with verifiable acceptance criteria and automated tests be
 
 ## Phase 1 — Foundation & Governance Infrastructure *(Current Target)*
 - **Scope:**
-  - Initialize Git repository, `.gitignore`, `backend/`, `frontend/`, `.env.example`, and `docker-compose.yml`.
+  - Initialize Git repository, `.gitignore`, `backend/`, `frontend/`, and `docker-compose.yml`.
   - FastAPI modular monolith skeleton with clean module boundaries (`governance`, `staticos`, `metaphor`, `andromeda_core`, `research`).
   - SQLAlchemy 2.0 async database layer (SQLite `aiosqlite` for local tests/dev; PostgreSQL `asyncpg` ready via `DATABASE_URL`).
   - Secure JWT authentication, bcrypt password hashing, RBAC permission matrix, immutable `audit_logs`, `approval_requests`, and `emergency_shutdown` enforcement middleware/dependency.
