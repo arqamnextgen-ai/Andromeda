@@ -6,11 +6,11 @@ import React, { useEffect, useState } from "react";
 import { AndromedaMark } from "@/components/ui/AndromedaMark";
 
 const CENTER_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/research", label: "Research" },
+  { href: "/vision", label: "Vision" },
   { href: "/architecture", label: "Architecture" },
-  { href: "/publications", label: "Publications" },
+  { href: "/research", label: "Research" },
   { href: "/experiments", label: "Experiments" },
+  { href: "/roadmap", label: "Roadmap" },
 ];
 
 export function PublicNav() {
@@ -40,7 +40,7 @@ export function PublicNav() {
 
         <nav
           aria-label="Primary Institutional Navigation"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {CENTER_LINKS.map((item) => {
             const active =
@@ -51,7 +51,7 @@ export function PublicNav() {
                 href={item.href}
                 className={`text-[13px] tracking-wide transition ${
                   active
-                    ? "font-semibold text-ink underline decoration-research-blue decoration-2 underline-offset-8"
+                    ? "font-semibold text-ink underline decoration-bronze decoration-2 underline-offset-8"
                     : "text-ink-secondary hover:text-ink"
                 }`}
               >
@@ -69,10 +69,10 @@ export function PublicNav() {
             Contact
           </Link>
           <Link
-            href="/platform/overview"
-            className="border border-ink bg-ink px-4 py-2 text-[12px] font-medium tracking-wide text-canvas transition hover:bg-research-blue hover:border-research-blue hover:text-white"
+            href="/workspace/overview"
+            className="border border-navy bg-navy px-4 py-2 text-[12px] font-medium tracking-wide text-soft-white transition hover:border-bronze hover:bg-bronze hover:text-navy"
           >
-            Research Platform
+            Research Workspace
           </Link>
         </div>
 
@@ -101,11 +101,11 @@ export function PublicNav() {
               </Link>
             ))}
             <Link
-              href="/governance"
+              href="/security"
               onClick={() => setMobileOpen(false)}
               className="border-b border-hairline/60 pb-2 text-sm text-ink"
             >
-              Governance
+              Security
             </Link>
             <Link
               href="/contact"
@@ -115,11 +115,11 @@ export function PublicNav() {
               Contact
             </Link>
             <Link
-              href="/platform/overview"
+              href="/workspace/overview"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 bg-ink px-4 py-2.5 text-center text-xs font-medium tracking-wide text-canvas"
+              className="mt-2 bg-navy px-4 py-2.5 text-center text-xs font-medium tracking-wide text-soft-white"
             >
-              Enter Research Platform
+              Enter Research Workspace
             </Link>
           </div>
         </div>

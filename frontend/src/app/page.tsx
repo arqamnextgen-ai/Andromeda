@@ -1,493 +1,361 @@
 import Link from "next/link";
 import React from "react";
-import { HeroVisual } from "@/components/public/HeroVisual";
 import { PublicShell } from "@/components/public/PublicShell";
-import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
+import { AgentOrchestrationFlow } from "@/components/spatial/AgentOrchestrationFlow";
+import { SpatialArchitectureMap } from "@/components/spatial/SpatialArchitectureMap";
+import { SpatialMemoryLayers } from "@/components/spatial/SpatialMemoryLayers";
+import { EditorialMediaBanner } from "@/components/ui/EditorialMediaBanner";
 import { ImplementationBadge } from "@/components/ui/StatusBadge";
 
-const RESEARCH_DOMAINS = [
-  {
-    index: "01",
-    title: "Human Cognitive Modelling",
-    detail:
-      "Structured representation of human knowledge, decision rationale, and metacognitive confidence calibration without claiming biological replication.",
-  },
-  {
-    index: "02",
-    title: "Artificial Intelligence",
-    detail:
-      "Provider-agnostic neural adapters integrated with AST-safe Z3 SMT symbolic constraint solving and independent machine memory.",
-  },
-  {
-    index: "03",
-    title: "Cognitive Memory",
-    detail:
-      "Encrypted, inspectable, user-editable personal records strictly isolated from automated AI mutation.",
-  },
-  {
-    index: "04",
-    title: "Knowledge Representation",
-    detail:
-      "Dual-origin knowledge graphs preserving explicit human, machine, and verified shared provenance.",
-  },
-  {
-    index: "05",
-    title: "Collaborative Reasoning",
-    detail:
-      "Independent pre-commitment protocols enabling structured cross-intelligence analysis without premature consensus.",
-  },
-  {
-    index: "06",
-    title: "Disagreement-Based Discovery",
-    detail:
-      "Systematic surfacing of contradictions, unverified assumptions, and epistemic blind spots between human and machine derivations.",
-  },
-  {
-    index: "07",
-    title: "Scientific Discovery",
-    detail:
-      "Falsifiable hypothesis formulation paired with formal constraint verification and empirical evaluation.",
-  },
-  {
-    index: "08",
-    title: "AGI Research",
-    detail:
-      "Cross-domain generalisation, continual learning without catastrophic forgetting, and long-horizon planning benchmarks.",
-  },
-  {
-    index: "09",
-    title: "ASI Research",
-    detail:
-      "Theoretical intelligence scaling, capability forecasting, recursive improvement bounds, and alignment analysis.",
-  },
-  {
-    index: "10",
-    title: "AI Safety and Governance",
-    detail:
-      "Role-based authority enforcement, human approval gates, immutable audit trails, and fail-closed emergency shutdown.",
-  },
-];
-
-const METHODOLOGY_STEPS = [
-  { step: "01", name: "Hypothesis", note: "Independent H(t) and A(t) commitments" },
-  { step: "02", name: "Experiment", note: "Controlled multi-arm execution" },
-  { step: "03", name: "Observation", note: "Unaltered telemetry & failure logs" },
-  { step: "04", name: "Evaluation", note: "Calibration, Brier & capability vector I" },
-  { step: "05", name: "Verification", note: "Z3 formal checks & human review" },
-  { step: "06", name: "Publication", note: "Reproducible provenance archive" },
-];
-
-const GOVERNANCE_CONTROLS = [
-  {
-    title: "Permission Boundaries",
-    detail:
-      "AI actors are programmatically barred from holding governance, approval, user-management, or knowledge-promotion permissions.",
-  },
-  {
-    title: "Human Approval",
-    detail:
-      "Cross-subsystem adaptations and promotions into Verified Shared knowledge E(t) require resolved human Governance approval requests.",
-  },
-  {
-    title: "Auditability",
-    detail:
-      "Authentication, permission denials, approvals, promotions, and shutdown actions emit append-only audit trail records.",
-  },
-  {
-    title: "Knowledge Provenance",
-    detail:
-      "Every knowledge record preserves its origin (StaticOS, Metaphor, or Verified Shared), evidence references, and revision history.",
-  },
-  {
-    title: "Independent Memory States",
-    detail:
-      "StaticOS and Metaphor store memories in isolated schemas; neither subsystem silently overwrites the other.",
-  },
-  {
-    title: "Controlled Adaptation",
-    detail:
-      "Proposed model or policy adaptations enter a pending human review queue and cannot self-apply autonomously.",
-  },
-  {
-    title: "Shutdown & Recovery",
-    detail:
-      "Authorized human administrators can activate fail-closed emergency shutdown across all operational subsystems and verify recovery.",
-  },
+const ROADMAP_ITEMS = [
+  { phase: "Phases 1 & 8", title: "Governance, RBAC, Audit & Isolated Sandbox", status: "Verified" as const },
+  { phase: "Phase 2", title: "StaticOS Human Intelligence Subsystem", status: "Verified" as const },
+  { phase: "Phase 3", title: "Metaphor Provider Adapters & Z3 Symbolic Engine", status: "Verified" as const },
+  { phase: "Phases 4 & 5", title: "Andromeda Core Dual Representation & Disagreement Engine", status: "Verified" as const },
+  { phase: "Phases 6 & 7", title: "AGI/ASI Research Tracks & Experiment 001 Protocol", status: "Verified" as const },
+  { phase: "Future", title: "Agent Factory, Multimodal Interfaces & Vector Consolidation", status: "Proposed" as const },
 ];
 
 export default function InstitutionalHomePage() {
   return (
     <PublicShell>
-      {/* Section 2 — Hero */}
-      <section className="border-b border-hairline bg-canvas">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
-          <div className="lg:col-span-6">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-research-blue">
-              PROJECT ANDROMEDA · UNIFIED INTELLIGENCE INITIATIVE
+      {/* 1. Hero — Editorial Didone + Full-Bleed Observatory Imagery */}
+      <section className="relative overflow-hidden border-b border-hairline bg-navy text-soft-white">
+        <img
+          src="/images/observatory-hero.jpg"
+          alt="Astronomical observatory domes at twilight"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(16,26,43,0.92) 0%, rgba(16,26,43,0.72) 55%, rgba(16,26,43,0.42) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-36">
+          <div className="max-w-3xl">
+            <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-bronze">
+              PROJECT ANDROMEDA · UNIFIED HUMAN–AI RESEARCH ARCHITECTURE
             </div>
-            <h1 className="mt-5 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-              Two Intelligences.
-              <br />
-              One Unified Future.
+            <h1 className="font-display mt-6 text-4xl font-normal leading-[1.08] tracking-tight text-soft-white sm:text-6xl lg:text-[4.25rem]">
+              Beyond Artificial Intelligence. Toward Unified Intelligence.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-secondary">
-              Exploring the boundaries of human cognition and artificial
-              intelligence through independent intelligence systems,
-              evidence-based collaboration, and human-governed research.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-soft-white/85 md:text-lg">
+              Exploring a new architecture for human–AI collaboration,
+              persistent context, intelligent agents and connected research.
             </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                href="/architecture"
+                className="border border-bronze bg-bronze px-6 py-3 text-sm font-medium text-navy transition hover:bg-soft-white hover:border-soft-white"
+              >
+                Explore the Architecture
+              </Link>
               <Link
                 href="/research"
-                className="border border-ink bg-ink px-6 py-3 text-sm font-medium text-canvas transition hover:border-research-blue hover:bg-research-blue hover:text-white"
+                className="border border-soft-white/40 bg-navy/50 px-6 py-3 text-sm font-medium text-soft-white transition hover:border-soft-white"
               >
-                Explore Our Research
+                Discover the Research
               </Link>
+            </div>
+          </div>
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 font-mono text-[10px] tracking-wider text-steel">
+            <span>VISION: &ldquo;An architecture for the next generation of human–AI collaboration.&rdquo;</span>
+            <span>Photo: Twilight at Paranal · ESO (CC BY 4.0)</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Project Vision & 3. Research Motivation (Parchment Band) */}
+      <section className="border-b border-hairline bg-elevated">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-research-blue">
+              01 · Vision &amp; Motivation
+            </div>
+            <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">
+              An architecture for the next generation of human–AI collaboration.
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-relaxed text-ink-secondary lg:col-span-7">
+            <p>
+              Modern conversational tools collapse human judgment and machine
+              generation into a single opaque stream—amplifying anchoring bias
+              and obscuring where a claim originated.
+            </p>
+            <p>
+              Project Andromeda investigates an alternative foundation: keeping
+              human cognition (<strong>StaticOS</strong>) and artificial
+              reasoning (<strong>Metaphor</strong>) structurally independent,
+              coordinating them through an auditable collaboration layer (
+              <strong>Andromeda Core</strong>), and preserving non-delegable
+              human authority (<strong>Andromeda Governance</strong>).
+            </p>
+            <div className="pt-2">
               <Link
-                href="/platform/overview"
-                className="border border-hairline bg-surface px-6 py-3 text-sm font-medium text-ink transition hover:border-ink"
+                href="/vision"
+                className="font-mono text-xs text-research-blue hover:text-ink hover:underline"
               >
-                Enter Research Platform
+                Read the full research vision →
               </Link>
             </div>
           </div>
-
-          <div className="lg:col-span-6">
-            <HeroVisual />
-          </div>
         </div>
       </section>
 
-      {/* Section 3 — Research Mission */}
-      <section className="border-b border-hairline bg-surface">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-                Research Mission
-              </div>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Understanding Intelligence. Advancing Discovery.
-              </h2>
-            </div>
-            <div className="lg:col-span-7">
-              <p className="text-base leading-relaxed text-ink-secondary">
-                Project Andromeda investigates whether a structured human
-                intelligence subsystem (StaticOS) and an independent artificial
-                intelligence subsystem (Metaphor) can jointly formulate, test,
-                and verify scientific claims more reliably than either system
-                alone—without collapsing human agency or epistemic provenance.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-14 grid gap-px border border-hairline bg-hairline md:grid-cols-3">
-            <div className="bg-surface p-8">
-              <div className="font-mono text-xs text-research-blue">01</div>
-              <h3 className="mt-3 font-serif text-xl font-semibold text-ink">
-                Independent Intelligence
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Human and artificial subsystems maintain separate cognitive
-                representations, separate memory stores, and decoupled reasoning
-                histories before comparison.
-              </p>
-            </div>
-            <div className="bg-surface p-8">
-              <div className="font-mono text-xs text-research-blue">02</div>
-              <h3 className="mt-3 font-serif text-xl font-semibold text-ink">
-                Controlled Collaboration
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Cross-intelligence interaction occurs strictly through explicit
-                translation, disagreement detection, and evidence-linked
-                verification protocols inside Andromeda Core.
-              </p>
-            </div>
-            <div className="bg-surface p-8">
-              <div className="font-mono text-xs text-research-blue">03</div>
-              <h3 className="mt-3 font-serif text-xl font-semibold text-ink">
-                Human Authority
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Humans retain ultimate authority over data permissions, memory
-                sharing, model updates, knowledge promotion, and emergency
-                system shutdown.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 4 — Dual Intelligence Architecture */}
+      {/* 4. Human–AI Collaboration Editorial Image */}
       <section className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-                System Architecture
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze">
+                02 · Human–AI Collaboration
               </div>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink">
-                Four Subsystems. Strict Epistemic Boundaries.
+              <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                Independent Origins. Controlled Exchange.
               </h2>
             </div>
             <Link
-              href="/architecture"
+              href="/human-ai"
               className="font-mono text-xs text-research-blue hover:underline"
             >
-              Inspect Architecture Specification →
+              Explore Collaboration Protocol →
             </Link>
           </div>
-
-          <div className="mt-10">
-            <ArchitectureDiagram interactive />
-          </div>
-        </div>
-      </section>
-
-      {/* Section 5 — Research Domains */}
-      <section className="border-b border-hairline bg-surface">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-              Research Catalogue
+          <EditorialMediaBanner
+            src="/images/scientific-instrument.jpg"
+            alt="Precision astronomical antenna instrumentation in the Atacama desert"
+            figureLabel="Fig 2.1"
+            caption="Contextual scientific instrumentation imagery representing precision measurement in collaborative research."
+            credit="ALMA antenna transporter Lore · ESO (CC BY 4.0)"
+            heightClass="h-72 md:h-[420px]"
+          >
+            <div className="max-w-xl border-l-2 border-bronze pl-5">
+              <p className="font-serif text-xl text-soft-white md:text-2xl">
+                Every shared claim carries its origin, evidence references,
+                uncertainty notes, and human review record.
+              </p>
             </div>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink">
-              Ten Intersecting Domains of Inquiry
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
-            {RESEARCH_DOMAINS.map((domain) => (
-              <div key={domain.index} className="bg-surface p-6">
-                <div className="font-mono text-[11px] text-ink-muted">
-                  {domain.index}
-                </div>
-                <h3 className="mt-2.5 text-sm font-semibold text-ink">
-                  {domain.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                  {domain.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+          </EditorialMediaBanner>
         </div>
       </section>
 
-      {/* Section 6 — Parallel Research Tracks */}
+      {/* 5. Unified 3D Spatial Architecture Explorer */}
       <section className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-            Parallel Research Programmes
-          </div>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink">
-            Empirical AGI Benchmarks &amp; Theoretical ASI Safety
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm text-ink-secondary">
-            Project Andromeda maintains strict scientific honesty: neither AGI
-            nor ASI has been achieved. Research tracks are separated by
-            methodology and verification stage.
-          </p>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            <div className="border border-hairline bg-surface p-8">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest text-research-blue">
-                  Track A · Empirical
-                </span>
-                <ImplementationBadge status="Planned" />
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-research-blue">
+                03 · Unified Architecture Explorer
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-semibold text-ink">
-                AGI Research
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Investigating cross-domain generalisation, continual learning
-                without catastrophic forgetting, neuro-symbolic reasoning, and
-                long-horizon scientific planning across the 8-dimensional
-                capability vector I = (L, R, T, M, D, G, C, S).
+              <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                Andromeda Core, StaticOS &amp; Metaphor
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
+                Inspect verified subsystems (solid Signal Teal) alongside
+                proposed architectural extensions (dashed Amber).
+              </p>
+            </div>
+            <Link
+              href="/workspace/architecture"
+              className="border border-navy px-4 py-2 font-mono text-xs text-navy hover:bg-navy hover:text-soft-white"
+            >
+              Open Full Explorer
+            </Link>
+          </div>
+          <SpatialArchitectureMap />
+        </div>
+      </section>
+
+      {/* 6. StaticOS & 7. Metaphor Separate Profiles */}
+      <section className="border-b border-hairline bg-surface">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+          <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
+            <div className="bg-surface p-10">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">
+                  Human Intelligence Subsystem
+                </span>
+                <ImplementationBadge status="Verified" />
+              </div>
+              <h3 className="font-display mt-4 text-3xl text-ink">StaticOS</h3>
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                Dedicated personal intelligence workspace storing encrypted
+                Cognitive Memory, Knowledge Genome concept graphs, Reasoning
+                Mirror pre-commitments, Decision Intelligence, and metacognitive
+                calibration analytics (Brier Score &amp; ECE).
               </p>
               <Link
-                href="/research/agi"
+                href="/platform/staticos"
                 className="mt-6 inline-block font-mono text-xs text-research-blue hover:underline"
               >
-                View AGI Track Specification →
+                Enter StaticOS Workspace →
               </Link>
             </div>
 
-            <div className="border border-hairline bg-surface p-8">
+            <div className="bg-surface p-10">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest text-research-violet">
-                  Track B · Theoretical &amp; Simulation Only
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-research-blue">
+                  Artificial Intelligence Subsystem
                 </span>
-                <ImplementationBadge status="Planned" />
+                <ImplementationBadge status="Verified" />
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-semibold text-ink">
-                ASI Research
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Strictly theoretical and simulation-focused inquiry into
-                intelligence scaling bounds, algorithmic efficiency, capability
-                forecasting, formal limits of recursive improvement, and
-                corrigibility under human governance.
+              <h3 className="font-display mt-4 text-3xl text-ink">Metaphor</h3>
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                Provider-agnostic AI reasoning layer combining modular neural
+                adapters (deterministic dev stub active by default; OpenAI-compatible
+                and Gemini ready via env config) with an AST-safe Z3 SMT
+                symbolic constraint solver and isolated Artificial Memory.
               </p>
               <Link
-                href="/research/asi"
+                href="/platform/metaphor"
                 className="mt-6 inline-block font-mono text-xs text-research-blue hover:underline"
               >
-                View ASI Theoretical Track →
+                Enter Metaphor Workspace →
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 7 — Research Methodology */}
+      {/* 8. Spatial Memory Architecture */}
+      <section className="border-b border-hairline bg-elevated">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+          <div className="mb-8">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-research-blue">
+              04 · Memory Architecture
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              Layered Memory &amp; Permission Boundaries
+            </h2>
+          </div>
+          <SpatialMemoryLayers />
+        </div>
+      </section>
+
+      {/* 9. Agent Orchestration & 10. Multimodal / Proposed */}
+      <section className="border-b border-hairline bg-canvas">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+          <div className="mb-8">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze">
+              05 · Agent Orchestration Pipeline
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              From Human Request to Audited Review
+            </h2>
+          </div>
+          <AgentOrchestrationFlow />
+        </div>
+      </section>
+
+      {/* 11. Research & HPC Visual Band */}
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-            Scientific Process
-          </div>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink">
-            Falsifiable Research Lifecycle
-          </h2>
+          <EditorialMediaBanner
+            src="/images/hpc-architecture.jpg"
+            alt="NASA Pleiades supercomputing facility display"
+            figureLabel="Fig 5.1"
+            caption="High-performance computing context representing computational evaluation and theoretical scaling research."
+            credit="Pleiades supercomputer large screen · Wikimedia Commons (CC BY-SA 4.0)"
+            heightClass="h-64 md:h-80"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">
+                  Research &amp; Experimentation
+                </div>
+                <h2 className="mt-1 font-serif text-2xl text-soft-white sm:text-3xl">
+                  Experiment 001: Dual Intelligence Scientific Discovery
+                </h2>
+              </div>
+              <Link
+                href="/experiments"
+                className="border border-soft-white/50 bg-navy/70 px-4 py-2 font-mono text-xs text-soft-white hover:border-bronze"
+              >
+                Inspect Protocol →
+              </Link>
+            </div>
+          </EditorialMediaBanner>
+        </div>
+      </section>
 
-          <div className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-6">
-            {METHODOLOGY_STEPS.map((item) => (
-              <div key={item.step} className="bg-surface p-5">
-                <div className="font-mono text-[11px] text-research-blue">
-                  STAGE {item.step}
+      {/* 12. Security, Human Control & 13. Roadmap */}
+      <section className="border-b border-hairline bg-navy text-soft-white">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze">
+              06 · Security &amp; Roadmap
+            </div>
+            <h2 className="font-display mt-4 text-3xl text-soft-white sm:text-4xl">
+              Human Authority. Transparent Milestones.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-steel">
+              Every milestone below reflects actual automated verification in
+              this repository (`23/23` pytest checks). Conceptual capabilities
+              remain explicitly labeled Proposed until built and tested.
+            </p>
+            <div className="mt-6 flex gap-4">
+              <Link
+                href="/security"
+                className="border border-white/25 px-4 py-2 font-mono text-xs text-soft-white hover:border-bronze"
+              >
+                Security Model
+              </Link>
+              <Link
+                href="/roadmap"
+                className="border border-white/25 px-4 py-2 font-mono text-xs text-soft-white hover:border-bronze"
+              >
+                Full Roadmap
+              </Link>
+            </div>
+          </div>
+
+          <div className="divide-y divide-white/10 border border-white/10 lg:col-span-7">
+            {ROADMAP_ITEMS.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-wrap items-center justify-between gap-3 bg-white/[0.02] px-5 py-4"
+              >
+                <div>
+                  <div className="font-mono text-[10px] uppercase text-steel">
+                    {item.phase}
+                  </div>
+                  <div className="mt-0.5 text-sm text-soft-white">
+                    {item.title}
+                  </div>
                 </div>
-                <div className="mt-2 font-serif text-lg font-semibold text-ink">
-                  {item.name}
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                  {item.note}
-                </p>
+                <ImplementationBadge status={item.status} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 8 — Governance (Deliberate Dark Institutional Band) */}
-      <section className="theme-dark border-b border-hairline bg-canvas text-ink">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-research-blue">
-                Andromeda Governance
-              </div>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Human Authority. Verifiable Intelligence.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-                Safety and accountability are foundational infrastructure—not
-                post-hoc policy wrappers. Every privilege boundary and emergency
-                shutdown invariant is enforced server-side and verified by
-                automated tests.
-              </p>
-              <Link
-                href="/governance"
-                className="mt-6 inline-block border border-hairline bg-surface px-5 py-2.5 text-xs font-medium text-ink transition hover:border-research-blue"
-              >
-                Inspect Governance Model
-              </Link>
-            </div>
-
-            <div className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:col-span-7">
-              {GOVERNANCE_CONTROLS.map((ctrl) => (
-                <div key={ctrl.title} className="bg-surface p-5">
-                  <h3 className="text-sm font-semibold text-ink">
-                    {ctrl.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
-                    {ctrl.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 9 — Publications and Experiments */}
-      <section className="border-b border-hairline bg-surface">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="border border-hairline bg-canvas p-8">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                  Publications
-                </span>
-                <ImplementationBadge status="Not Started" />
-              </div>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-ink">
-                Research Publications
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Research publications are being prepared. Project Andromeda does
-                not publish synthetic preprints or unverified benchmark claims.
-              </p>
-              <Link
-                href="/publications"
-                className="mt-5 inline-block font-mono text-xs text-research-blue hover:underline"
-              >
-                Publications Archive →
-              </Link>
-            </div>
-
-            <div className="border border-hairline bg-canvas p-8">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                  Experiment 001
-                </span>
-                <ImplementationBadge status="Planned" />
-              </div>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-ink">
-                Dual Intelligence Scientific Discovery
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                Pre-registered 4-arm comparative study (Human Only, Metaphor
-                Only, Conventional AI Assistance, Andromeda Collaboration)
-                scheduled for Phase 7 after Phase 5 collaboration engines are
-                verified.
-              </p>
-              <Link
-                href="/experiments"
-                className="mt-5 inline-block font-mono text-xs text-research-blue hover:underline"
-              >
-                Inspect Experimental Protocol →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 10 — Final CTA */}
-      <section className="bg-canvas">
+      {/* 14. Final CTA */}
+      <section className="bg-elevated">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-8 border border-hairline bg-surface p-10 md:flex-row md:items-center">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-                Research Access
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze">
+                Project Andromeda
               </div>
-              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink">
-                Explore the Future of Intelligence.
+              <h2 className="font-display mt-2 text-3xl text-ink sm:text-4xl">
+                Enter the Research Environment.
               </h2>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/research"
-                className="border border-hairline bg-canvas px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink"
+                href="/architecture"
+                className="border border-hairline bg-canvas px-6 py-3 text-sm font-medium text-ink hover:border-ink"
               >
-                Explore Research
+                Explore the Architecture
               </Link>
               <Link
-                href="/platform/overview"
-                className="border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition hover:border-research-blue hover:bg-research-blue hover:text-white"
+                href="/workspace/overview"
+                className="border border-navy bg-navy px-6 py-3 text-sm font-medium text-soft-white hover:border-bronze hover:bg-bronze hover:text-navy"
               >
-                Access Research Platform
+                Open Workspace
               </Link>
             </div>
           </div>

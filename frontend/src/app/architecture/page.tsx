@@ -1,25 +1,33 @@
 import React from "react";
 import { PublicShell } from "@/components/public/PublicShell";
-import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
+import { SpatialArchitectureMap } from "@/components/spatial/SpatialArchitectureMap";
+import { SpatialMemoryLayers } from "@/components/spatial/SpatialMemoryLayers";
 
 export default function ArchitecturePage() {
   return (
     <PublicShell>
-      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-research-blue">
-          System Architecture
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze">
+          System Architecture Explorer
         </div>
-        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink">
-          Dual-Intelligence Modular Monolith
+        <h1 className="font-display mt-3 text-4xl text-ink sm:text-5xl">
+          Unified Intelligence Architecture
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-secondary">
-          Project Andromeda enforces clear domain boundaries across Python
-          FastAPI modules and PostgreSQL/SQLite persistence schemas so human and
-          artificial subsystems never share unguarded writable state.
+          Interactive 3D-projected representation of Project Andromeda. Verified
+          modules pass automated pytest verification; Proposed components
+          represent conceptual roadmap extensions.
         </p>
 
         <div className="mt-10">
-          <ArchitectureDiagram interactive />
+          <SpatialArchitectureMap />
+        </div>
+
+        <div className="mt-12">
+          <h2 className="mb-4 font-serif text-2xl font-semibold text-ink">
+            Memory Permissions &amp; Isolation Layers
+          </h2>
+          <SpatialMemoryLayers />
         </div>
       </div>
     </PublicShell>

@@ -4,28 +4,36 @@
 
 :root,
 .theme-light {
-  --bg-canvas: 250 249 246;       /* #FAF9F6 Warm institutional paper */
+  --bg-canvas: 247 247 244;       /* #F7F7F4 Soft White */
   --bg-surface: 255 255 255;      /* #FFFFFF */
-  --bg-elevated: 242 241 236;     /* #F2F1EC Subtle stone */
-  --border-hairline: 226 224 216; /* #E2E0D8 */
-  --text-primary: 11 19 36;       /* #0B1324 Institutional navy */
-  --text-secondary: 71 85 105;    /* #475569 Graphite slate */
-  --text-muted: 100 116 139;      /* #64748B Muted steel */
-  --accent-primary: 29 78 216;    /* #1D4ED8 Research cobalt */
-  --accent-ai: 109 40 217;        /* #6D28D9 Restrained violet */
+  --bg-elevated: 233 227 216;     /* #E9E3D8 Parchment */
+  --border-hairline: 212 204 191; /* Muted parchment rule */
+  --text-primary: 16 26 43;       /* #101A2B Midnight Research Navy */
+  --text-secondary: 36 42 50;     /* #242A32 Deep Graphite */
+  --text-muted: 86 117 139;       /* #56758B Research Blue */
+  --accent-primary: 86 117 139;   /* #56758B Research Blue */
+  --accent-bronze: 168 141 99;    /* #A88D63 Scientific Bronze */
+  --accent-teal: 93 154 145;      /* #5D9A91 Signal Teal */
+  --accent-amber: 200 155 88;     /* #C89B58 Controlled Alert Amber */
+  --accent-error: 184 93 93;      /* #B85D5D Error Red */
+  --accent-ai: 86 117 139;        /* Restrained Research Blue for AI provenance */
   color-scheme: light;
 }
 
 .theme-dark {
-  --bg-canvas: 7 11 20;           /* #070B14 Deep institutional navy */
-  --bg-surface: 13 19 34;         /* #0D1322 Graphite panel */
-  --bg-elevated: 19 27 46;        /* #131B2E Elevated workstation surface */
-  --border-hairline: 30 41 59;    /* #1E293B Structural hairline */
-  --text-primary: 241 245 249;    /* #F1F5F9 Warm white */
-  --text-secondary: 203 213 225;  /* #CBD5E1 Neutral silver */
-  --text-muted: 148 163 184;      /* #94A3B8 Muted steel */
-  --accent-primary: 59 130 246;   /* #3B82F6 Restrained research blue */
-  --accent-ai: 139 92 246;        /* #8B5CF6 Restrained AI provenance accent */
+  --bg-canvas: 16 26 43;          /* #101A2B Midnight Research Navy */
+  --bg-surface: 23 34 53;         /* Elevated navy surface */
+  --bg-elevated: 36 42 50;        /* #242A32 Deep Graphite */
+  --border-hairline: 52 67 89;    /* Subtle steel navy rule */
+  --text-primary: 247 247 244;    /* #F7F7F4 Soft White */
+  --text-secondary: 217 222 227;  /* Crisp silver-parchment */
+  --text-muted: 130 150 168;      /* #8296A8 Steel Blue Grey */
+  --accent-primary: 93 154 145;   /* #5D9A91 Signal Teal */
+  --accent-bronze: 168 141 99;    /* #A88D63 Scientific Bronze */
+  --accent-teal: 93 154 145;      /* #5D9A91 Signal Teal */
+  --accent-amber: 200 155 88;     /* #C89B58 Controlled Alert Amber */
+  --accent-error: 184 93 93;      /* #B85D5D Error Red */
+  --accent-ai: 130 150 168;       /* #8296A8 Steel Blue Grey */
   color-scheme: dark;
 }
 
@@ -41,13 +49,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.font-display {
+  font-family: "Didot", "Bodoni MT", var(--font-display), Georgia, serif;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.spatial-stage {
+  perspective: 1200px;
+}
+
+.spatial-plane {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .spatial-plane {
+    transition: none;
+    transform: none !important;
   }
   *,
   *::before,

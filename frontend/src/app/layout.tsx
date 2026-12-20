@@ -1,6 +1,26 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import {
+  Bodoni_Moda,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Inter,
+  Source_Serif_4,
+} from "next/font/google";
 import "./globals.css";
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sourceSerif4 = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -9,10 +29,10 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
-const sourceSerif4 = Source_Serif_4({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-serif",
+  weight: ["400", "500", "600"],
+  variable: "--font-ui",
   display: "swap",
 });
 
@@ -24,9 +44,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PROJECT ANDROMEDA — Unified Human & Artificial Intelligence Architecture",
+  title: "Andromeda — Unified Human–AI Intelligence Research Architecture",
   description:
-    "Two Intelligences. One Unified Future. Investigating independent human cognition (StaticOS), artificial intelligence (Metaphor), controlled collaboration (Andromeda Core), and human-governed safety (Andromeda Governance).",
+    "An architecture for the next generation of human–AI collaboration. Exploring independent StaticOS, Metaphor, Andromeda Core, memory, reasoning, and human-governed research.",
 };
 
 export default function RootLayout({
@@ -37,9 +57,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${sourceSerif4.variable} ${ibmPlexMono.variable} theme-light`}
+      className={`${bodoniModa.variable} ${sourceSerif4.variable} ${ibmPlexSans.variable} ${inter.variable} ${ibmPlexMono.variable} theme-light`}
     >
-      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-research-blue/20">
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-bronze/25">
         {children}
       </body>
     </html>

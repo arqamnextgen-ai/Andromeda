@@ -4,106 +4,113 @@ import { AndromedaMark } from "@/components/ui/AndromedaMark";
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-hairline bg-surface">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
+    <footer className="border-t border-hairline bg-navy text-soft-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <AndromedaMark size={28} />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary">
-              Unified Human &amp; Artificial Intelligence Architecture.
-              Investigating independent human cognition, artificial reasoning,
-              and human-governed scientific collaboration.
+            <div className="theme-dark">
+              <AndromedaMark size={28} />
+            </div>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-steel">
+              Unified Human–AI Intelligence Research Architecture. An
+              architecture for the next generation of human–AI collaboration,
+              persistent context, and human-governed research.
             </p>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-              Two Intelligences. One Unified Future.
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-bronze">
+              StaticOS · Metaphor · Andromeda Core · Governance
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                Institution
+              <div className="font-mono text-[10px] uppercase tracking-widest text-bronze">
+                Architecture
               </div>
-              <ul className="mt-3 space-y-2.5 text-ink-secondary">
+              <ul className="mt-3 space-y-2.5 text-steel">
                 <li>
-                  <Link href="/about" className="hover:text-ink">
-                    About
+                  <Link href="/vision" className="hover:text-soft-white">
+                    Vision
                   </Link>
                 </li>
                 <li>
-                  <Link href="/architecture" className="hover:text-ink">
-                    Architecture
+                  <Link href="/architecture" className="hover:text-soft-white">
+                    Architecture Explorer
                   </Link>
                 </li>
                 <li>
-                  <Link href="/governance" className="hover:text-ink">
-                    Governance
+                  <Link href="/human-ai" className="hover:text-soft-white">
+                    Human–AI Collaboration
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-ink">
-                    Contact
+                  <Link href="/technology" className="hover:text-soft-white">
+                    Technology Stack
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/security" className="hover:text-soft-white">
+                    Security &amp; Control
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-bronze">
                 Research
               </div>
-              <ul className="mt-3 space-y-2.5 text-ink-secondary">
+              <ul className="mt-3 space-y-2.5 text-steel">
                 <li>
-                  <Link href="/research" className="hover:text-ink">
+                  <Link href="/research" className="hover:text-soft-white">
                     Research Programme
                   </Link>
                 </li>
                 <li>
-                  <Link href="/research/agi" className="hover:text-ink">
-                    AGI Track
+                  <Link href="/approach" className="hover:text-soft-white">
+                    Scientific Approach
                   </Link>
                 </li>
                 <li>
-                  <Link href="/research/asi" className="hover:text-ink">
-                    ASI Theoretical Track
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/experiments" className="hover:text-ink">
+                  <Link href="/experiments" className="hover:text-soft-white">
                     Experiments
                   </Link>
                 </li>
                 <li>
-                  <Link href="/publications" className="hover:text-ink">
+                  <Link href="/publications" className="hover:text-soft-white">
                     Publications
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/roadmap" className="hover:text-soft-white">
+                    Roadmap
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                Workstation
+              <div className="font-mono text-[10px] uppercase tracking-widest text-bronze">
+                Environments
               </div>
-              <ul className="mt-3 space-y-2.5 text-ink-secondary">
+              <ul className="mt-3 space-y-2.5 text-steel">
                 <li>
-                  <Link href="/platform/overview" className="hover:text-ink">
-                    Research Platform
+                  <Link href="/workspace/overview" className="hover:text-soft-white">
+                    Research Workspace
                   </Link>
                 </li>
                 <li>
-                  <Link href="/platform/staticos" className="hover:text-ink">
-                    StaticOS
+                  <Link href="/workspace/architecture" className="hover:text-soft-white">
+                    3D Architecture Map
                   </Link>
                 </li>
                 <li>
-                  <Link href="/platform/metaphor" className="hover:text-ink">
-                    Metaphor
+                  <Link href="/platform/governance" className="hover:text-soft-white">
+                    Governance Console
                   </Link>
                 </li>
                 <li>
-                  <Link href="/platform/core" className="hover:text-ink">
-                    Andromeda Core
+                  <Link href="/contact" className="hover:text-soft-white">
+                    Contact
                   </Link>
                 </li>
               </ul>
@@ -111,18 +118,12 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-xs text-ink-muted">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-steel">
           <div>
-            © {new Date().getFullYear()} Project Andromeda Research Initiative. All
-            rights reserved.
+            © {new Date().getFullYear()} Project Andromeda Research Initiative.
           </div>
-          <div className="flex items-center gap-6">
-            <Link href="/governance#privacy" className="hover:text-ink">
-              Cognitive Privacy
-            </Link>
-            <Link href="/governance#terms" className="hover:text-ink">
-              Governance Terms
-            </Link>
+          <div>
+            Wikimedia Commons editorial imagery credited under CC BY 4.0 / CC BY-SA 4.0.
           </div>
         </div>
       </div>
